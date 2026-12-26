@@ -1,0 +1,204 @@
+VAR x
+VAR y
+  NUM 2.5
+VAR s
+  OP +
+    STR "a"
+    STR "b"
+VAR t
+  BOOL true
+VAR f
+  BOOL false
+PRINT
+  ID x
+PRINT
+  ID y
+PRINT
+  ID s
+PRINT
+  ID t
+PRINT
+  ID f
+PRINT
+  OP /
+    NUM 7
+    NUM 2
+PRINT
+  OP %
+    NUM 7
+    NUM 2
+PRINT
+  OP *
+    NEG
+      NUM 2
+    NUM 3
+PRINT
+  OP +
+    NUM 1
+    OP *
+      NUM 2
+      NUM 3
+PRINT
+  OP -
+    OP -
+      NUM 10
+      NUM 4
+    NUM 3
+PRINT
+  OP *
+    OP +
+      NUM 1
+      NUM 2
+    NUM 3
+PRINT
+  OP <
+    NUM 1
+    NUM 2
+PRINT
+  OP <=
+    NUM 2
+    NUM 1
+PRINT
+  OP >
+    NUM 3
+    NUM 2
+PRINT
+  OP >=
+    NUM 2
+    NUM 3
+PRINT
+  OP ==
+    NUM 2
+    NUM 2
+PRINT
+  OP !=
+    NUM 2
+    NUM 2
+ASSIGN x
+  NUM 5
+IF
+  COND
+    OP >
+      ID x
+      NUM 0
+  THEN
+    PRINT
+      STR "positive"
+IF
+  COND
+    OP <
+      ID x
+      NUM 0
+  THEN
+    PRINT
+      STR "negative"
+  ELSE
+    PRINT
+      STR "not negative"
+IF
+  COND
+    BOOL false
+  THEN
+BLOCK
+VAR i
+VAR j
+FOR
+  INIT
+    ASSIGN i
+      NUM 0
+  COND
+    OP <
+      ID i
+      NUM 0
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+    PRINT
+      STR "never"
+FOR
+  INIT
+    ASSIGN i
+      NUM 0
+  COND
+    OP <
+      ID i
+      NUM 2
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+FOR
+  INIT
+    ASSIGN i
+      NUM 1
+  COND
+    OP <=
+      ID i
+      NUM 3
+  STEP
+    ASSIGN i
+      OP +
+        ID i
+        NUM 1
+  BODY
+    FOR
+      INIT
+        ASSIGN j
+          NUM 1
+      COND
+        OP <=
+          ID j
+          NUM 3
+      STEP
+        ASSIGN j
+          OP +
+            ID j
+            NUM 1
+      BODY
+        PRINT
+          OP *
+            ID i
+            ID j
+    IF
+      COND
+        OP ==
+          ID i
+          NUM 2
+      THEN
+        PRINT
+          STR "two"
+---
+0
+2.5
+ab
+1
+0
+3.5
+1
+-6
+7
+3
+9
+1
+0
+1
+0
+1
+0
+positive
+not negative
+1
+2
+3
+2
+4
+6
+two
+3
+6
+9
